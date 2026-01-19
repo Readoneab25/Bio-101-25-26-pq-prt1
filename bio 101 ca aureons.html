@@ -1,0 +1,362 @@
+
+
+
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BIO 101 25/26 pq Interactive Quiz</title>
+  <style>
+    :root{--bg:#0f172a;--card:#111827;--accent:#06b6d4;--muted:#94a3b8;--white:#e6eef6}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;background:linear-gradient(180deg,#071022 0%, #071a2a 100%);color:var(--white);-webkit-font-smoothing:antialiased}
+    .wrap{max-width:920px;margin:28px auto;padding:20px}
+    header{display:flex;align-items:center;gap:16px}
+    h1{margin:0;font-size:20px}
+    .meta{color:var(--muted);font-size:13px}
+    .card{background:rgba(255,255,255,0.03);padding:20px;border-radius:12px;margin-top:18px;box-shadow:0 6px 24px rgba(2,6,23,0.6)}
+    .question{font-size:18px;margin-bottom:12px}
+    .choices{display:flex;flex-direction:column;gap:8px}
+    .choice{background:#072031;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);cursor:pointer}
+    .choice:hover{transform:translateY(-2px)}
+    .choice.selected{outline:3px solid rgba(6,182,212,0.12);background:#2babff}
+    .controls{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+    button{background:var(--accent);color:#042029;border:0;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:600}
+    button.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--white)}
+    .progress{height:10px;background:rgba(255,255,255,0.04);border-radius:999px;overflow:hidden}
+    .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#60a5fa);width:0%}
+    .footer{margin-top:16px;color:var(--muted);font-size:13px}
+    .result{padding:18px;border-radius:10px;background:linear-gradient(180deg, rgba(2,6,23,0.85), rgba(2,6,23,0.6));}
+    .review{margin-top:12px}
+    .q-review{background:rgba(255,255,255,0.02);padding:12px;border-radius:8px;margin-bottom:10px}
+    @media(max-width:560px){.wrap{padding:12px}h1{font-size:18px}.question{font-size:16px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>BIO 101 25/26 pq  Interactive MCQ Quiz PRT 1</h1>
+        <div class="meta">31 multiple-choice questions </div>
+      </div>
+    </header><div class="card" id="quiz-card">
+  <div class="progress" aria-hidden><i id="progress-bar"></i></div>
+  <div style="height:14px"></div>
+  <div id="q-area">
+    </div>
+
+  <div class="controls">
+    <div style="display:flex;gap:8px">
+      <button id="prevBtn" class="secondary">Previous</button>
+      <button id="nextBtn">Next</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <button id="submitBtn" class="secondary">Submit</button>
+      <div style="color:var(--muted);font-size:13px">Q <span id="q-num">1</span> / <span id="q-total">10</span></div>
+    </div>
+  </div>
+
+  <div class="footer">Tip: Select an answer and press Next. You can review answers after submission.</div>
+</div>
+
+<div id="result-area" style="display:none" class="card">
+  <div class="result">
+    <h2 id="score-title"></h2>
+    <p id="score-summary" class="meta"></p>
+  </div>
+  <div class="review" id="review-list"></div>
+  <div style="display:flex;gap:8px;margin-top:12px">
+    <button id="retryBtn">Retake Quiz</button>
+    <button id="exportBtn" class="secondary">Export Results</button>
+  </div>
+</div>
+<br><br><br>
+  <a href="https://wa.me/+2349036795652"><button>Contact The Developer</button></a>
+    <a href="https://wa.me/+2349036795652"><button>Support Project</button></a><br><br>
+   <button onclick="shareOnWhatsApp()">Share Quiz link via WhatsApp</button>
+  <h2>Designed by Readone</h2>
+  </div>
+   <script>
+ 
+
+
+
+
+
+
+const QUESTIONS = [
+  {
+    q: "Biology is the study of:", c:
+    ["Plants only", "Animals only", "Living things", "Non-living things"],
+    a: 2,
+  },
+  {
+    q: "Which of the following is NOT a characteristic of living organisms?", c:
+    ["Respiration", "Growth", "Movement", "Crystallization"],
+    a: 3,
+  },
+  {
+    q: "The ability of an organism to respond to stimuli is called:", c:
+    ["Adaptation", "Irritability", "Evolution", "Reproduction"],
+    a: 1,
+  },
+  {
+    q: "The smallest unit of life is the:", c:
+    ["Tissue", "Organ", "Cell", "System"],
+    a: 2,
+  },
+  {
+    q: "Robert Hooke discovered cells while observing:", c:
+    ["Onion root tip", "Cork", "Blood", "Leaf epidermis"],
+    a: 1,
+  },
+  {
+    q: "Which scientist proposed the cell theory?", c:
+    ["Darwin", "Schleiden and Schwann", "Hooke", "Mendel"],
+    a: 1,
+  },
+  {
+    q: "All living cells arise from pre-existing cells was stated by:", c:
+    ["Robert Hooke", "Virchow", "Pasteur", "Leeuwenhoek"],
+    a: 1,
+  },
+  {
+    q: "Which structure controls all cellular activities?", c:
+    ["Cytoplasm", "Nucleus", "Mitochondrion", "Ribosome"],
+    a: 1,
+  },
+  {
+    q: "The powerhouse of the cell is the:", c:
+    ["Nucleus", "Ribosome", "Mitochondrion", "Golgi apparatus"],
+    a: 2,
+  },
+  {
+    q: "Ribosomes are the sites of:", c:
+    ["Respiration", "Protein synthesis", "Lipid synthesis", "Photosynthesis"],
+    a: 1,
+  },
+  {
+    q: "Which organelle is found only in plant cells?", c:
+    ["Mitochondrion", "Ribosome", "Chloroplast", "Nucleus"],
+    a: 2,
+  },
+  {
+    q: "The green pigment responsible for photosynthesis is:", c:
+    ["Carotene", "Xanthophyll", "Chlorophyll", "Anthocyanin"],
+    a: 2,
+  },
+  {
+    q: "Diffusion is defined as:", c:
+    ["Movement of water through membrane", "Movement from high to low concentration", "Active transport", "Bulk movement"],
+    a: 1,
+  },
+  {
+    q: "Osmosis involves the movement of:", c:
+    ["Solute particles", "Water molecules", "Ions", "Gases"],
+    a: 1,
+  },
+  {
+    q: "A red blood cell placed in distilled water will:", c:
+    ["Shrink", "Remain unchanged", "Burst", "Die immediately"],
+    a: 2,
+  },
+  {
+    q: "Which level of organization is correct?", c:
+    ["Cell → Tissue → Organ → System", "Organ → Cell → Tissue → System", "System → Organ → Cell → Tissue", "Tissue → Cell → Organ → System"],
+    a: 0,
+  },
+  {
+    q: "Which kingdom includes bacteria?", c:
+    ["Protista", "Fungi", "Monera", "Plantae"],
+    a: 2,
+  },
+  {
+    q: "Viruses are considered non-living because they:", c:
+    ["Lack DNA", "Cannot reproduce independently", "Are microscopic", "Cause diseases"],
+    a: 1,
+  },
+  {
+    q: "The basic unit of heredity is the:", c:
+    ["Chromosome", "Gene", "DNA", "Nucleus"],
+    a: 1,
+  },
+  {
+    q: "Gregor Mendel is known for his work on:", c:
+    ["Evolution", "Genetics", "Cell theory", "Ecology"],
+    a: 1,
+  },
+  {
+    q: "Which of the following is a monosaccharide?", c:
+    ["Starch", "Glycogen", "Glucose", "Cellulose"],
+    a: 2,
+  },
+  {
+    q: "Proteins are made up of:", c:
+    ["Fatty acids", "Amino acids", "Nucleotides", "Sugars"],
+    a: 1,
+  },
+  {
+    q: "The enzyme that breaks down starch is:", c:
+    ["Lipase", "Amylase", "Protease", "Maltase"],
+    a: 1,
+  },
+  {
+    q: "Which vitamin is produced in the skin by sunlight?", c:
+    ["Vitamin A", "Vitamin B", "Vitamin C", "Vitamin D"],
+    a: 3,
+  },
+  {
+    q: "Aerobic respiration occurs in the:", c:
+    ["Nucleus", "Cytoplasm", "Mitochondrion", "Ribosome"],
+    a: 2,
+  },
+  {
+    q: "The process by which green plants make food is:", c:
+    ["Respiration", "Photosynthesis", "Transpiration", "Fermentation"],
+    a: 1,
+  },
+  {
+    q: "Which gas is released during photosynthesis?", c:
+    ["Carbon dioxide", "Oxygen", "Nitrogen", "Hydrogen"],
+    a: 1,
+  },
+  {
+    q: "Transpiration mainly occurs through the:", c:
+    ["Roots", "Stem", "Stomata", "Flowers"],
+    a: 2,
+  },
+  {
+    q: "Which blood cells are responsible for immunity?", c:
+    ["Red blood cells", "White blood cells", "Platelets", "Plasma"],
+    a: 1,
+  },
+  {
+    q: "The human heart has how many chambers?", c:
+    ["2", "3", "4", "5"],
+    a: 2,
+  },
+  {
+    q: "Which tissue transports water in plants?", c:
+    ["Phloem", "Xylem", "Cambium", "Cortex"],
+    a: 1,
+  },
+];
+function shareOnWhatsApp() {
+        const message = "https://https://readoneab25.github.io/Bio-101-ecology-cell/";
+        const encodedMessage = encodeURIComponent(message);
+        const whatsappUrl = "whatsapp://send?text=" + encodedMessage;
+        window.open(whatsappUrl, '_blank');
+    }
+    
+   
+       
+    let state = { idx:0, answers: Array(QUESTIONS.length).fill(null) };
+const total = QUESTIONS.length;
+
+function renderQuestion(){
+  const area = document.getElementById('q-area');
+  const q = QUESTIONS[state.idx];
+  document.getElementById('q-num').textContent = state.idx+1;
+  document.getElementById('q-total').textContent = total;
+  const progress = Math.round((state.idx/total)*100);
+  document.getElementById('progress-bar').style.width = progress + '%';
+
+  area.innerHTML = '';
+  const qEl = document.createElement('div');
+  qEl.innerHTML = `<div class="question">${state.idx+1}. ${q.q}</div>`;
+  const choices = document.createElement('div'); choices.className='choices';
+  q.c.forEach((choice, i)=>{
+    const btn = document.createElement('div');
+    btn.className='choice'; btn.tabIndex=0; btn.textContent = String.fromCharCode(65+i)+'. '+choice;
+    if(state.answers[state.idx]===i) btn.classList.add('selected');
+    btn.addEventListener('click', ()=>{
+      // select
+      state.answers[state.idx]=i;
+      document.querySelectorAll('.choice').forEach(el=>el.classList.remove('selected'));
+      btn.classList.add('selected');
+    });
+    choices.appendChild(btn);
+  });
+  qEl.appendChild(choices);
+  area.appendChild(qEl);
+}
+
+document.getElementById('nextBtn').addEventListener('click', ()=>{
+  if(state.idx < total-1) state.idx++;
+  renderQuestion();
+});
+
+document.getElementById('prevBtn').addEventListener('click', ()=>{
+  if(state.idx > 0) state.idx--;
+  renderQuestion();
+});
+
+document.getElementById('submitBtn').addEventListener('click', ()=>{
+  // confirm and grade
+  const unanswered = state.answers.filter(a=>a===null).length;
+  if(unanswered>0){
+    if(!confirm(`You have ${unanswered} unanswered questions. Submit anyway?`)) return;
+  }
+  gradeQuiz();
+});
+
+function gradeQuiz(){
+  let correct=0;
+  const review = [];
+  for(let i=0;i<total;i++){
+    const user = state.answers[i];
+    const correctIdx = QUESTIONS[i].a;
+    const ok = user===correctIdx;
+    if(ok) correct++;
+    review.push({i, q:QUESTIONS[i].q, choices:QUESTIONS[i].c, user, correctIdx, ok});
+  }
+  showResult(correct, review);
+}
+
+function showResult(score, review){
+  document.getElementById('quiz-card').style.display='none';
+  const area = document.getElementById('result-area');
+  area.style.display='block';
+  const title = document.getElementById('score-title');
+  title.textContent = `You scored ${score} out of ${total}`;
+  const pct = Math.round((score/total)*100);
+  document.getElementById('score-summary').textContent = `Percentage: ${pct}%`;
+
+  const list = document.getElementById('review-list'); list.innerHTML='';
+  review.forEach(item=>{
+    const div = document.createElement('div'); div.className='q-review';
+    const head = document.createElement('div'); head.style.fontWeight='700'; head.textContent = `${item.i+1}. ${item.q}`;
+    const userAns = document.createElement('div'); userAns.style.marginTop='6px';
+    const ua = item.user===null? 'No answer' : String.fromCharCode(65+item.user)+'. '+item.choices[item.user];
+    const ca = String.fromCharCode(65+item.correctIdx)+'. '+item.choices[item.correctIdx];
+    userAns.innerHTML = `<div><strong>Your answer:</strong> ${ua}</div><div style="margin-top:4px"><strong>Correct answer:</strong> ${ca}</div>`;
+    if(item.ok) userAns.style.color='lightgreen'; else userAns.style.color='#fca5a5';
+    div.appendChild(head); div.appendChild(userAns);
+    list.appendChild(div);
+  });
+}
+
+document.getElementById('retryBtn').addEventListener('click', ()=>{
+  // reset
+  state = { idx:0, answers: Array(total).fill(null) };
+  document.getElementById('result-area').style.display='none';
+  document.getElementById('quiz-card').style.display='block';
+  renderQuestion();
+});
+
+document.getElementById('exportBtn').addEventListener('click', ()=>{
+  const data = {answers: state.answers, questions: QUESTIONS};
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'cos101_module1-2_results.json'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+});
+
+// init
+renderQuestion();
+</script>
+
+
+</body>
+</html>
